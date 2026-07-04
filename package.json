@@ -1,0 +1,26 @@
+{
+  "name": "gold-loan-react",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gold Loan (Pledge) Management System - React",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "npm --prefix server start",
+    "start": "npm --prefix server start",
+    "dev:all": "concurrently -n api,web -c green,cyan \"npm --prefix server start\" \"vite\"",
+    "setup": "npm install && npm --prefix server install"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^9.2.3",
+    "vite": "^5.4.8"
+  }
+}
