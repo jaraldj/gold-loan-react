@@ -2,3 +2,13 @@ node_modules
 dist
 .DS_Store
 *.local
+
+# local env + secrets (keep .env.production, which holds only the public API URL)
+.env
+server/.env
+server/secret.txt
+
+# database files — each environment seeds its own; never commit data
+server/gold-loan.db
+server/gold-loan.db-shm
+server/gold-loan.db-wal

@@ -4,7 +4,7 @@ An internal staff tool for a gold-loan (pledge) shop.
 
 - **Frontend:** React + Vite
 - **Backend:** Node.js + Express
-- **Database:** SQLite (a real database file, `server/gold-loan.db`)
+- **Database:** PostgreSQL when `DATABASE_URL` is set (durable cloud DB); SQLite file locally
 
 Staff enter a customer and their gold, the system gives a loan; when the customer
 returns, staff search by name/phone and the interest is calculated automatically by date.
@@ -76,12 +76,12 @@ No penalty is applied.
 
 ## Data & backup
 
-All data lives in **`server/gold-loan.db`** on the machine running the backend.
-
-- **Settings → Backup Data** downloads a full `.json` snapshot; **Restore** loads one back.
-- For real safety, also copy `server/gold-loan.db` to another drive / cloud on a schedule.
-- Because the data is on the server (not each browser), **multiple staff and devices on
-  the shop network share the same live loans** — just point them at the server PC's address.
+- **Cloud (Postgres):** set `DATABASE_URL` and data lives in the Postgres database.
+- **Local (SQLite):** data lives in **`server/gold-loan.db`**; copy it to back up.
+- **Settings → Backup Data** downloads a full snapshot any time; **Restore** loads one back.
+- Because the data is on the server (not each browser), **multiple staff and devices
+  share the same live loans** — point them at the server's address.
+- See **`DEPLOY.md`** for the full Render + Vercel + Postgres deployment guide.
 
 ## Reset
 
